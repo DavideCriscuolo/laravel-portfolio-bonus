@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
 
 export default function Home() {
   const [projects, setProjects] = useState([]);
@@ -9,18 +10,40 @@ export default function Home() {
         return res.json();
       })
       .then((data) => {
-        setProjects(data);
+        setProjects(data.data);
       })
       .catch((err) => {
         console.log(err);
       });
   }
 
-  useEffect(gnrProjects, []);
+  useEffect(() => {
+    gnrProjects();
+  }, []);
 
   return (
-    <main>
-      <div className="container"></div>
+    <main className="py-5">
+      <div className="container">
+        <div className="row">
+          {projects.map((project) => {
+            return (
+              <div key={project.id} className="col">
+                <div className="card h-100">
+                  <div className="card-body">
+                    <h4 className="card-title">{project.title}</h4>
+                    <p className="card-text">
+                      {project.content.slice(0, 90)} ecc...
+                    </p>
+                  </div>
+                  <NavLink to={`project/${project.id}`}>
+                    Vai al singolo progetto
+                  </NavLink>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </main>
   );
 }
